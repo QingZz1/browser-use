@@ -193,7 +193,7 @@ async def openai_cua_fallback(params: OpenAICUAAction, browser_session: BrowserS
 		)
 
 		print(f'📥 CUA response received: {response}')
-		computer_calls = [item for item in response.output if item.type == 'computer_call']
+		computer_calls = [item for item in response.output if item is not None and item.type == 'computer_call']
 		computer_call = computer_calls[0] if computer_calls else None
 		if not computer_call:
 			raise Exception('No computer calls found in CUA response')
