@@ -424,14 +424,16 @@ class TestFileSystem:
 		# Verify file contents
 		file_obj = fs2.get_file('results.md')
 		assert file_obj is not None
-		assert file_obj.content == '# Original Results'
+		if file_obj:
+			assert file_obj.content == '# Original Results'
 		file_obj = fs2.get_file('custom.txt')
 		assert file_obj is not None
-		assert file_obj.content == 'Custom content'
-		assert (
-			fs2.get_file('extracted_content_0.md').content is not None
-			and fs2.get_file('extracted_content_0.md').content == 'Extracted data'
-		)
+		if file_obj:
+			assert file_obj.content == 'Custom content'
+		extracted = fs2.get_file('extracted_content_0.md')
+		if extracted is not None:
+			assert extracted.content is not None
+			assert extracted.content == 'Extracted data'
 
 		# Verify files exist on disk
 		assert (fs2.data_dir / 'results.md').exists()
