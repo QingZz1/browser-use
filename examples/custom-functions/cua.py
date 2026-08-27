@@ -198,7 +198,10 @@ async def openai_cua_fallback(params: OpenAICUAAction, browser_session: BrowserS
 		if not computer_call:
 			raise Exception('No computer calls found in CUA response')
 
+		# Type narrowing: computer_call is guaranteed to be non-None after this check
 		action = computer_call.action
+		if action is None:
+			raise Exception('No action found in computer call')
 		print(f'🎬 Executing CUA action: {action.type} - {action}')
 
 		action_result = await handle_model_action(page, action)
