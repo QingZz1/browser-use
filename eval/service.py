@@ -1642,7 +1642,7 @@ if __name__ == '__main__':
 	parser.add_argument('--no-vision', action='store_true', help='Disable vision capabilities in the agent')
 	parser.add_argument(
 		'--fresh-start',
-		type=lambda x: (str(x).lower() == 'true'),
+		type=lambda x: str(x).lower() == 'true',
 		default=True,
 		help='Clear saved_trajectories before starting. Set to False to keep existing trajectories (default: True)',
 	)
