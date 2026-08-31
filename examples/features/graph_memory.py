@@ -42,7 +42,7 @@ graph_memory_config = MemoryConfig(
 	# This tells Mem0 to use `mem0_internal_graph_llm` for its graph-related LLM calls.
 	graph_store_llm_config_override={
 		'provider': 'openai',
-		'config': {'model': 'gpt-4o-mini', 'api_key': OPENAI_API_KEY, 'temperature': 0.0},
+		'config': {'model': 'gpt-4o-mini', 'temperature': 0.0},
 	},
 	# Optional: Custom prompt for Mem0's graph entity/relationship extraction.
 	graph_store_custom_prompt=(
