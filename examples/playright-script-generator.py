@@ -138,7 +138,7 @@ def handle_sigint(signum, frame):
 	sys.exit(0)
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
 	# Register signal handler for graceful shutdown
 	import signal
 
