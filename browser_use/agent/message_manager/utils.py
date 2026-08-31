@@ -19,9 +19,9 @@ from browser_use.agent.capabilities import get_llm_capabilities
 logger = logging.getLogger(__name__)
 
 MODELS_WITHOUT_TOOL_SUPPORT_PATTERNS = [
-	'deepseek-reasoner',
-	'deepseek-r1',
-	'.*gemma.*-it',
+    'deepseek-reasoner',
+    'deepseek-r1',
+    '.*gemma.*-it',
 ]
 
 
