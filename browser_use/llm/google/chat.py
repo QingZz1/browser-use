@@ -205,7 +205,7 @@ class ChatGoogle(BaseChatModel):
 				# Return string response
 				response = await self.get_client().aio.models.generate_content(
 					model=self.model,
-					contents=contents,  # type: ignore
+					contents=contents if contents else [],  # type: ignore
 					config=config,
 				)
 
