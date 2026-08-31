@@ -202,7 +202,6 @@ def are_images_identical(img_path1: str, img_path2: str) -> bool:
 		return False
 
 
-@observe_debug()
 def filter_images(screenshot_paths: list[str], max_images: int) -> list[str]:
 	"""
 	Filter screenshot paths to:
