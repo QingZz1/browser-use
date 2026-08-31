@@ -7,9 +7,6 @@ If lmnr is not installed, it provides no-op wrappers that accept the same parame
 
 Features:
 - Optional lmnr integration - works with or without lmnr installed
-- Debug mode support - observe_debug only traces when in debug mode
-- Full parameter compatibility with lmnr observe decorator
-- No-op fallbacks when lmnr is unavailable
 """
 
 import logging
