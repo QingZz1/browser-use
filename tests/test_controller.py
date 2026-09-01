@@ -24,6 +24,14 @@ from browser_use.controller.views import (
 )
 
 
+@pytest.fixture(scope='function')
+def event_loop():
+    """Create an instance of the event loop for the app."""
+    loop = asyncio.get_event_loop_policy().new_event_loop()
+    yield loop
+    loop.close()
+
+
 class TestControllerIntegration:
 	"""Integration tests for Controller using actual browser instances."""
 
