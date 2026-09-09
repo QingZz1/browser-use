@@ -2010,7 +2010,7 @@ class BrowserSession(BaseModel):
 			return None
 			
 		except Exception as e:
-			logger.debug(f"Error in find_file_upload_element_by_index: {e}")
+			logger.debug(f'Error in find_file_upload_element_by_index: {e}')
 			return None
 
 	@require_initialization
