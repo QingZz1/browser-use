@@ -429,7 +429,7 @@ class TestFileSystem:
 		assert file_obj is not None
 		assert file_obj.content == 'Custom content'
 		assert (
-			fs2.get_file('extracted_content_0.md').content is not None
+			fs2.get_file('extracted_content_0.md') is not None
 			and fs2.get_file('extracted_content_0.md').content == 'Extracted data'
 		)
 
