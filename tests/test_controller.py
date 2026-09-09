@@ -34,7 +34,7 @@ class TestControllerIntegration:
 		yield loop
 		loop.close()
 
-	@pytest.fixture(scope='module')
+	@pytest.fixture(scope='function')
 	async def browser(self, event_loop):
 		"""Create and provide a Browser instance with security disabled."""
 		browser_instance = Browser(
@@ -46,7 +46,7 @@ class TestControllerIntegration:
 		yield browser_instance
 		await browser_instance.close()
 
-	@pytest.fixture
+	@pytest.fixture(scope='module')
 	async def browser_context(self, browser):
 		"""Create and provide a BrowserContext instance."""
 		context = BrowserContext(browser=browser)
